@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick-Rent | Premium Vehicle Rental</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar animate-fade">
+        <div class="logo">QUICK<span>RENT</span></div>
+        <div class="nav-links">
+            <a href="#register-section">Booking</a>
+            <a href="#map-terminal">Tracking</a>
+            <a href="#admin-dashboard">Admin</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content animate-fade-up">
+            <h1>Drive Your Dreams with <span class="highlight">Quick-Rent</span></h1>
+            <p>Smart Vehicle Management | Real-time GPS | Instant Billing</p>
+            <div class="hero-btns">
+                <a href="#register-section" class="btn-main">Get Started <i class="fas fa-bolt"></i></a>
+                <a href="#map-terminal" class="btn-outline">Live Tracking</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" id="register-section">
+        <div class="main-grid">
+            
+            <div class="form-card animate-up">
+                <div class="card-header">
+                    <h2><i class="fas fa-id-card"></i> Registration</h2>
+                </div>
+                
+                <form id="registerForm">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="name" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="mobile" placeholder="Mobile Number" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group ocr-wrapper">
+                        <label for="licenseUpload" class="ocr-box">
+                            <i class="fas fa-camera-retro"></i>
+                            <span>AI Scan License</span>
+                            <small id="ocrStatus">Upload DL photo to auto-fill number</small>
+                        </label>
+                        <input type="file" id="licenseUpload" accept="image/*" hidden>
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fas fa-file-invoice"></i>
+                        <input type="text" id="license" placeholder="License Number" required>
+                    </div>
+
+                    <div class="vehicle-selection">
+                        <label><i class="fas fa-motorcycle"></i> Choose Your Ride</label>
+                        
+                        <div id="priceInsight" class="surge-alert" style="display: none;">
+                            <i class="fas fa-chart-line pulse"></i> 
+                            <span id="insightText">Analyzing market demand...</span>
+                        </div>
+
+                        <select id="vehicleSelect" required>
+                            <option value="" disabled selected>Select Vehicle Type</option>
+                            <option value="bike">🏍️ Bike (Adv: ₹500)</option>
+                            <option value="car">🚗 Car (Adv: ₹1000)</option>
+                            <option value="bus">🚌 Bus (Adv: ₹20000)</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn" class="btn-submit">Confirm Booking</button>
+                </form>
+            </div>
+
+            <div class="map-card animate-up delay-1" id="map-terminal">
+                <div class="card-header">
+                    <h3><i class="fas fa-satellite-dish"></i> GPS Terminal</h3>
+                    <div class="status-dot"></div>
+                </div>
+                <div id="map">
+                    <div class="map-placeholder">
+                        <i class="fas fa-satellite fa-spin"></i>
+                        <p>Initializing GPS Terminal...</p>
+                    </div>
+                </div>
+                <div id="markerStatus"></div>
+            </div>
+        </div>
+
+        <div id="admin-dashboard" class="dashboard-card animate-up delay-2">
+            <div class="db-header">
+                <h3><i class="fas fa-database"></i> Live Admin Dashboard</h3>
+                <button onclick="fetchBookings()" class="btn-refresh">
+                    <i class="fas fa-sync-alt"></i> Sync Data
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer Name</th>
+                            <th>Contact</th>
+                            <th>Vehicle</th>
+                            <th>License ID</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booking-list">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="chatbot-container">
+        <div id="chat-window">
+            <div class="chat-header">
+                <span><i class="fas fa-robot"></i> Quick-Rent AI</span>
+                <i class="fas fa-minus" onclick="toggleChat()"></i>
+            </div>
+            <div id="chat-body">
+                <div class="bot-msg">Hi! How can I help you with your booking today?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button onclick="toggleChat()" id="chat-btn">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
